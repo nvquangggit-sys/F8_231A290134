@@ -1,0 +1,27 @@
+﻿=== logcat (loc theo goi app + loi Flutter) ===
+12-24 01:31:14.996  5740  5740 I ImeTracker: vn.edu.vhu.ltdd.f8_231a290134:d0d8829: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-24 01:31:15.004   550  2041 D CoreBackPreview: Window{57168c9 u0 vn.edu.vhu.ltdd.f8_231a290134/vn.edu.vhu.ltdd.f8_231a290134.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@290110, mPriority=0, mIsAnimationCallback=false}
+12-24 01:31:15.030  5740  5740 I ImeTracker: vn.edu.vhu.ltdd.f8_231a290134:ea029389: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-24 01:31:15.030   550  1078 I ImeTracker: vn.edu.vhu.ltdd.f8_231a290134:ea029389: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 01:31:15.032  5740  5740 I ImeTracker: vn.edu.vhu.ltdd.f8_231a290134:d0d8829: onHidden
+12-24 01:31:18.910  5740  5740 I ImeTracker: vn.edu.vhu.ltdd.f8_231a290134:3db5855e: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-24 01:31:18.922   550   764 D CoreBackPreview: Window{57168c9 u0 vn.edu.vhu.ltdd.f8_231a290134/vn.edu.vhu.ltdd.f8_231a290134.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@cb2f17, mPriority=0, mIsAnimationCallback=false}
+12-24 01:31:18.978  5740  5740 I ImeTracker: vn.edu.vhu.ltdd.f8_231a290134:3db5855e: onShown
+12-24 01:31:22.997  5740  5740 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::0@1@vn.edu.vhu.ltdd.f8_231a290134>
+12-24 01:31:25.271  5740  5740 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::1@1@vn.edu.vhu.ltdd.f8_231a290134>
+12-24 01:31:29.225  5740  5740 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::0@1@vn.edu.vhu.ltdd.f8_231a290134>
+=== Kiem tra khong co FATAL EXCEPTION / setState after dispose ===
+So dong FATAL/dispose: 0
+=== proxy log (CONNECT cho chi tiet, tre 3500ms) ===
+2026-12-23T18:30:54.902Z CONNECT [2606:4700:3033::6815:3b13]:443 -> [2606:4700:3033::6815:3b13]:443
+2026-12-23T18:30:57.655Z CONNECT LOI [2606:4700:3037::ac43:a797]:443 connect ENETUNREACH 2606:4700:3037::ac43:a797:443
+2026-12-23T18:30:57.918Z CONNECT LOI [2606:4700:3033::6815:3b13]:443 connect ENETUNREACH 2606:4700:3033::6815:3b13:443
+2026-12-23T18:31:16.101Z TRE 0
+2026-12-23T18:31:16.259Z TRE 3500
+2026-12-23T18:31:16.361Z CONNECT 104.21.59.19:443 -> 104.21.59.19:443
+2026-12-23T18:31:16.382Z CONNECT 172.67.167.151:443 -> 172.67.167.151:443
+2026-12-23T18:31:16.647Z CONNECT [2606:4700:3037::ac43:a797]:443 -> [2606:4700:3037::ac43:a797]:443
+2026-12-23T18:31:16.913Z CONNECT [2606:4700:3033::6815:3b13]:443 -> [2606:4700:3033::6815:3b13]:443
+2026-12-23T18:31:20.165Z CONNECT LOI [2606:4700:3037::ac43:a797]:443 connect ENETUNREACH 2606:4700:3037::ac43:a797:443
+2026-12-23T18:31:20.419Z CONNECT LOI [2606:4700:3033::6815:3b13]:443 connect ENETUNREACH 2606:4700:3033::6815:3b13:443
+2026-12-23T18:31:26.995Z TRE 0

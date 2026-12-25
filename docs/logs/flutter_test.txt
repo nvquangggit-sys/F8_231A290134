@@ -1,0 +1,140 @@
+﻿00:00 +0: loading E:/LTDiDong/F8_231A290134/test/bai_viet_test.dart
+00:00 +0: E:/LTDiDong/F8_231A290134/test/bai_viet_test.dart: BaiViet.fromJson Ä‘á»c Ä‘Ăºng JSON chuáº©n
+00:00 +1: E:/LTDiDong/F8_231A290134/test/dich_vu_api_test.dart: DichVuApi.layDanhSach gá»i Ä‘Ăºng URL cĂ³ _limit=30 vĂ  giáº£i mĂ£ danh sĂ¡ch
+00:00 +2: E:/LTDiDong/F8_231A290134/test/dich_vu_api_test.dart: DichVuApi.layDanhSach gá»i Ä‘Ăºng URL cĂ³ _limit=30 vĂ  giáº£i mĂ£ danh sĂ¡ch
+00:00 +3: E:/LTDiDong/F8_231A290134/test/dich_vu_api_test.dart: DichVuApi.layDanhSach gá»i Ä‘Ăºng URL cĂ³ _limit=30 vĂ  giáº£i mĂ£ danh sĂ¡ch
+00:00 +4: E:/LTDiDong/F8_231A290134/test/dich_vu_api_test.dart: DichVuApi.layDanhSach gá»i Ä‘Ăºng URL cĂ³ _limit=30 vĂ  giáº£i mĂ£ danh sĂ¡ch
+00:00 +5: E:/LTDiDong/F8_231A290134/test/dich_vu_api_test.dart: DichVuApi.layDanhSach gá»i Ä‘Ăºng URL cĂ³ _limit=30 vĂ  giáº£i mĂ£ danh sĂ¡ch
+00:00 +6: E:/LTDiDong/F8_231A290134/test/dich_vu_api_test.dart: DichVuApi.layDanhSach gá»i Ä‘Ăºng URL cĂ³ _limit=30 vĂ  giáº£i mĂ£ danh sĂ¡ch
+[F8_231A290134] GET https://vidu.test/posts?_limit=30
+[F8_231A290134] HTTP 200 https://vidu.test/posts?_limit=30
+00:00 +7: E:/LTDiDong/F8_231A290134/test/dich_vu_api_test.dart: DichVuApi.layDanhSach utf8.decode(bodyBytes) Ä‘á»c Ä‘Ăºng dĂ¹ header khĂ´ng ghi charset
+[F8_231A290134] GET https://vidu.test/posts?_limit=30
+[F8_231A290134] HTTP 200 https://vidu.test/posts?_limit=30
+00:00 +8: E:/LTDiDong/F8_231A290134/test/dich_vu_api_test.dart: DichVuApi.layDanhSach truyá»n soLuong khĂ¡c 30 vĂ o query _limit
+[F8_231A290134] GET https://vidu.test/posts?_limit=12
+[F8_231A290134] HTTP 200 https://vidu.test/posts?_limit=12
+00:00 +9: E:/LTDiDong/F8_231A290134/test/dich_vu_api_test.dart: DichVuApi.layDanhSach 404 â†’ thĂ´ng Ä‘iá»‡p riĂªng
+[F8_231A290134] GET https://vidu.test/posts?_limit=30
+[F8_231A290134] HTTP 404 https://vidu.test/posts?_limit=30
+00:00 +10: E:/LTDiDong/F8_231A290134/test/dich_vu_api_test.dart: DichVuApi.layDanhSach 5xx â†’ thĂ´ng Ä‘iá»‡p riĂªng kĂ¨m mĂ£
+[F8_231A290134] GET https://vidu.test/posts?_limit=30
+[F8_231A290134] HTTP 503 https://vidu.test/posts?_limit=30
+00:00 +11: E:/LTDiDong/F8_231A290134/test/dich_vu_api_test.dart: DichVuApi.layDanhSach mĂ£ khĂ¡c 200 (vĂ­ dá»¥ 403) â†’ thĂ´ng Ä‘iá»‡p riĂªng
+[F8_231A290134] GET https://vidu.test/posts?_limit=30
+[F8_231A290134] HTTP 403 https://vidu.test/posts?_limit=30
+00:00 +12: E:/LTDiDong/F8_231A290134/test/dich_vu_api_test.dart: DichVuApi.layDanhSach SocketException â†’ thĂ´ng Ä‘iá»‡p máº¥t máº¡ng
+[F8_231A290134] GET https://vidu.test/posts?_limit=30
+[F8_231A290134] SocketException: SocketException: Failed host lookup
+00:00 +13: E:/LTDiDong/F8_231A290134/test/dich_vu_api_test.dart: DichVuApi.layDanhSach quĂ¡ háº¡n chá» â†’ thĂ´ng Ä‘iá»‡p cháº­m, khĂ´ng treo vĂ´ háº¡n
+[F8_231A290134] GET https://vidu.test/posts?_limit=30
+[F8_231A290134] TimeoutException: TimeoutException after 0:00:00.030000: Future not completed
+00:00 +14: E:/LTDiDong/F8_231A290134/test/dich_vu_api_test.dart: DichVuApi.layDanhSach http.ClientException â†’ thĂ´ng Ä‘iá»‡p lá»—i káº¿t ná»‘i
+[F8_231A290134] GET https://vidu.test/posts?_limit=30
+[F8_231A290134] ClientException: ClientException: bá»‹ ngáº¯t
+00:00 +15: E:/LTDiDong/F8_231A290134/test/dich_vu_api_test.dart: DichVuApi.layDanhSach JSON há»ng â†’ LoiMang, khĂ´ng lá»t FormatException
+[F8_231A290134] GET https://vidu.test/posts?_limit=30
+[F8_231A290134] HTTP 200 https://vidu.test/posts?_limit=30
+00:00 +16: E:/LTDiDong/F8_231A290134/test/dich_vu_api_test.dart: DichVuApi.layDanhSach JSON lĂ  object thay vĂ¬ máº£ng â†’ LoiMang
+[F8_231A290134] GET https://vidu.test/posts?_limit=30
+[F8_231A290134] HTTP 200 https://vidu.test/posts?_limit=30
+00:00 +17: E:/LTDiDong/F8_231A290134/test/dich_vu_api_test.dart: DichVuApi.layDanhSach bá» pháº§n tá»­ khĂ´ng pháº£i Map trong máº£ng má»™t cĂ¡ch an toĂ n
+[F8_231A290134] GET https://vidu.test/posts?_limit=30
+[F8_231A290134] HTTP 200 https://vidu.test/posts?_limit=30
+00:00 +18: E:/LTDiDong/F8_231A290134/test/dich_vu_api_test.dart: DichVuApi.layTacGia gá»i Ä‘Ăºng /users/{id} vĂ  parse tĂªn/email tiáº¿ng Viá»‡t
+[F8_231A290134] GET https://vidu.test/users/4
+[F8_231A290134] HTTP 200 https://vidu.test/users/4
+00:00 +19: E:/LTDiDong/F8_231A290134/test/dich_vu_api_test.dart: DichVuApi.layTacGia 404 khi tĂ¡c giáº£ khĂ´ng tá»“n táº¡i
+[F8_231A290134] GET https://vidu.test/users/999
+[F8_231A290134] HTTP 404 https://vidu.test/users/999
+00:00 +20: E:/LTDiDong/F8_231A290134/test/dich_vu_api_test.dart: DichVuApi.layTacGia JSON khĂ´ng pháº£i object â†’ thĂ´ng Ä‘iá»‡p tĂ¡c giáº£
+[F8_231A290134] GET https://vidu.test/users/1
+[F8_231A290134] HTTP 200 https://vidu.test/users/1
+00:00 +21: E:/LTDiDong/F8_231A290134/test/dich_vu_api_test.dart: goc cĂ³ dáº¥u / cuá»‘i váº«n ghĂ©p URL Ä‘Ăºng (khĂ´ng bá»‹ //)
+[F8_231A290134] GET https://vidu.test/posts?_limit=30
+[F8_231A290134] HTTP 200 https://vidu.test/posts?_limit=30
+00:00 +22: E:/LTDiDong/F8_231A290134/test/kho_bai_viet_test.dart: tráº¡ng thĂ¡i ban Ä‘áº§u lĂ  banDau, táº£i xong chuyá»ƒn xong + lÆ°u cache
+[F8_231A290134] GET https://vidu.test/posts?_limit=30
+[F8_231A290134] HTTP 200 https://vidu.test/posts?_limit=30
+00:00 +23: E:/LTDiDong/F8_231A290134/test/kho_cache_test.dart: Ä‘á»c khi chÆ°a cĂ³ dá»¯ liá»‡u tráº£ vá» rá»—ng, khĂ´ng lá»—i
+00:00 +23: E:/LTDiDong/F8_231A290134/test/kho_bai_viet_test.dart: máº¥t máº¡ng khi chÆ°a cĂ³ cache â†’ tráº¡ng thĂ¡i lá»—i + thĂ´ng Ä‘iá»‡p
+[F8_231A290134] GET https://vidu.test/posts?_limit=30
+[F8_231A290134] SocketException: SocketException: máº¥t máº¡ng
+00:00 +24: E:/LTDiDong/F8_231A290134/test/kho_cache_test.dart: Ä‘á»c khi chÆ°a cĂ³ dá»¯ liá»‡u tráº£ vá» rá»—ng, khĂ´ng lá»—i
+00:00 +24: E:/LTDiDong/F8_231A290134/test/kho_bai_viet_test.dart: 5xx khi chÆ°a cĂ³ cache â†’ tráº¡ng thĂ¡i lá»—i vá»›i thĂ´ng Ä‘iá»‡p mĂ¡y chá»§
+[F8_231A290134] GET https://vidu.test/posts?_limit=30
+[F8_231A290134] HTTP 500 https://vidu.test/posts?_limit=30
+00:00 +25: E:/LTDiDong/F8_231A290134/test/kho_cache_test.dart: Ä‘á»c khi chÆ°a cĂ³ dá»¯ liá»‡u tráº£ vá» rá»—ng, khĂ´ng lá»—i
+00:00 +26: E:/LTDiDong/F8_231A290134/test/kho_bai_viet_test.dart: Thá»­ láº¡i sau lá»—i: khi máº¡ng trá»Ÿ láº¡i danh sĂ¡ch hiá»‡n bĂ¬nh thÆ°á»ng
+[F8_231A290134] GET https://vidu.test/posts?_limit=30
+[F8_231A290134] SocketException: SocketException: máº¥t máº¡ng
+[F8_231A290134] GET https://vidu.test/posts?_limit=30
+[F8_231A290134] HTTP 200 https://vidu.test/posts?_limit=30
+00:00 +27: E:/LTDiDong/F8_231A290134/test/kho_cache_test.dart: lÆ°u rá»“i Ä‘á»c láº¡i Ä‘Ăºng thá»© tá»± vĂ  ná»™i dung tiáº¿ng Viá»‡t
+00:00 +27: E:/LTDiDong/F8_231A290134/test/kho_bai_viet_test.dart: má»Ÿ app khi máº¥t máº¡ng nhÆ°ng Ä‘Ă£ cĂ³ cache â†’ Ä‘á»c báº£n sao + bĂ¡o giá» lÆ°u
+[F8_231A290134] GET https://vidu.test/posts?_limit=30
+[F8_231A290134] HTTP 200 https://vidu.test/posts?_limit=30
+00:00 +28: E:/LTDiDong/F8_231A290134/test/kho_bai_viet_test.dart: má»Ÿ app khi máº¥t máº¡ng nhÆ°ng Ä‘Ă£ cĂ³ cache â†’ Ä‘á»c báº£n sao + bĂ¡o giá» lÆ°u
+[F8_231A290134] GET https://vidu.test/posts?_limit=30
+[F8_231A290134] SocketException: SocketException: máº¥t máº¡ng
+00:00 +29: E:/LTDiDong/F8_231A290134/test/kho_cache_test.dart: lÆ°u láº§n sau ghi Ä‘Ă¨ toĂ n bá»™, khĂ´ng nhĂ¢n Ä‘Ă´i dĂ²ng cÅ©
+00:00 +29: E:/LTDiDong/F8_231A290134/test/kho_bai_viet_test.dart: kĂ©o lĂ m má»›i tháº¥t báº¡i â†’ giá»¯ nguyĂªn danh sĂ¡ch cÅ© + bĂ¡o lá»—i
+[F8_231A290134] GET https://vidu.test/posts?_limit=30
+[F8_231A290134] HTTP 200 https://vidu.test/posts?_limit=30
+[F8_231A290134] GET https://vidu.test/posts?_limit=30
+[F8_231A290134] SocketException: SocketException: máº¥t máº¡ng
+00:00 +30: E:/LTDiDong/F8_231A290134/test/kho_bai_viet_test.dart: kĂ©o lĂ m má»›i tháº¥t báº¡i â†’ giá»¯ nguyĂªn danh sĂ¡ch cÅ© + bĂ¡o lá»—i
+00:00 +31: E:/LTDiDong/F8_231A290134/test/kho_cache_test.dart: lÆ°u danh sĂ¡ch rá»—ng xĂ³a báº£n cÅ©
+00:00 +31: E:/LTDiDong/F8_231A290134/test/kho_bai_viet_test.dart: kĂ©o lĂ m má»›i khĂ´ng chuyá»ƒn vá» dangTai (khĂ´ng xĂ³a tráº¯ng danh sĂ¡ch)
+[F8_231A290134] GET https://vidu.test/posts?_limit=30
+[F8_231A290134] HTTP 200 https://vidu.test/posts?_limit=30
+[F8_231A290134] GET https://vidu.test/posts?_limit=30
+00:00 +32: E:/LTDiDong/F8_231A290134/test/kho_bai_viet_test.dart: kĂ©o lĂ m má»›i khĂ´ng chuyá»ƒn vá» dangTai (khĂ´ng xĂ³a tráº¯ng danh sĂ¡ch)
+[F8_231A290134] HTTP 200 https://vidu.test/posts?_limit=30
+00:00 +33: E:/LTDiDong/F8_231A290134/test/kho_cache_test.dart: xoa() xĂ³a háº¿t báº£n ghi
+00:00 +34: E:/LTDiDong/F8_231A290134/test/kho_bai_viet_test.dart: gĂµ tá»« khĂ³a lá»c ngay táº¡i mĂ¡y, KHĂ”NG gá»i láº¡i API
+[F8_231A290134] GET https://vidu.test/posts?_limit=30
+[F8_231A290134] HTTP 200 https://vidu.test/posts?_limit=30
+00:00 +35: E:/LTDiDong/F8_231A290134/test/kho_cache_test.dart: Ä‘Ă³ng rá»“i má»Ÿ láº¡i váº«n Ä‘á»c Ä‘Æ°á»£c dá»¯ liá»‡u trĂªn Ä‘Ä©a
+00:00 +36: E:/LTDiDong/F8_231A290134/test/kho_bai_viet_test.dart: gá»i tai() chá»“ng lĂªn nhau khi Ä‘ang táº£i bá»‹ bá» qua
+[F8_231A290134] GET https://vidu.test/posts?_limit=30
+[F8_231A290134] HTTP 200 https://vidu.test/posts?_limit=30
+00:00 +37: E:/LTDiDong/F8_231A290134/test/kho_bai_viet_test.dart: máº¡ng trá»Ÿ láº¡i sau khi Ä‘ang xem cache â†’ táº£i má»›i, táº¯t cá» cache
+[F8_231A290134] GET https://vidu.test/posts?_limit=30
+[F8_231A290134] HTTP 200 https://vidu.test/posts?_limit=30
+[F8_231A290134] GET https://vidu.test/posts?_limit=30
+[F8_231A290134] SocketException: SocketException: máº¥t máº¡ng
+[F8_231A290134] GET https://vidu.test/posts?_limit=30
+[F8_231A290134] HTTP 200 https://vidu.test/posts?_limit=30
+00:00 +38: E:/LTDiDong/F8_231A290134/test/kho_bai_viet_test.dart: xoaLoi() xĂ³a lá»—i vĂ  thĂ´ng bĂ¡o cho listener
+[F8_231A290134] GET https://vidu.test/posts?_limit=30
+[F8_231A290134] SocketException: SocketException: máº¥t máº¡ng
+00:00 +39: E:/LTDiDong/F8_231A290134/test/kho_bai_viet_test.dart: dispose khi Ä‘ang táº£i khĂ´ng gĂ¢y notifyListeners sau khi dispose
+[F8_231A290134] GET https://vidu.test/posts?_limit=30
+[F8_231A290134] HTTP 200 https://vidu.test/posts?_limit=30
+00:01 +40: E:/LTDiDong/F8_231A290134/test/widget_test.dart: danh sĂ¡ch hiá»ƒn thá»‹, lá»c ngay táº¡i mĂ¡y khĂ´ng gá»i láº¡i API
+[F8_231A290134] GET https://vidu.test/posts?_limit=30
+[F8_231A290134] HTTP 200 https://vidu.test/posts?_limit=30
+00:02 +41: E:/LTDiDong/F8_231A290134/test/widget_test.dart: máº¥t máº¡ng hiá»‡n lá»—i + nĂºt Thá»­ láº¡i; báº¥m Thá»­ láº¡i thĂ¬ cĂ³ danh sĂ¡ch
+[F8_231A290134] GET https://vidu.test/posts?_limit=30
+[F8_231A290134] SocketException: SocketException: máº¥t máº¡ng
+[F8_231A290134] GET https://vidu.test/posts?_limit=30
+[F8_231A290134] HTTP 200 https://vidu.test/posts?_limit=30
+00:02 +42: E:/LTDiDong/F8_231A290134/test/widget_test.dart: Ä‘ang táº£i láº§n Ä‘áº§u hiá»‡n vĂ²ng xoay + chá»¯ Äang táº£i bĂ i viáº¿tâ€¦
+[F8_231A290134] GET https://vidu.test/posts?_limit=30
+[F8_231A290134] HTTP 200 https://vidu.test/posts?_limit=30
+00:02 +43: E:/LTDiDong/F8_231A290134/test/widget_test.dart: máº¥t máº¡ng khi Ä‘Ă£ cĂ³ báº£n sao SQLite â†’ hiá»‡n danh sĂ¡ch + banner cache
+[F8_231A290134] GET https://vidu.test/posts?_limit=30
+[F8_231A290134] HTTP 200 https://vidu.test/posts?_limit=30
+[F8_231A290134] GET https://vidu.test/posts?_limit=30
+[F8_231A290134] SocketException: SocketException: máº¥t máº¡ng
+00:02 +44: E:/LTDiDong/F8_231A290134/test/widget_test.dart: API tráº£ vá» danh sĂ¡ch rá»—ng â†’ hiá»‡n tráº¡ng thĂ¡i rá»—ng, khĂ´ng pháº£i lá»—i
+[F8_231A290134] GET https://vidu.test/posts?_limit=30
+[F8_231A290134] HTTP 200 https://vidu.test/posts?_limit=30
+00:02 +45: E:/LTDiDong/F8_231A290134/test/widget_test.dart: mĂ n hĂ¬nh chi tiáº¿t hiá»‡n chá» rá»“i hiá»‡n tĂªn + email tĂ¡c giáº£
+[F8_231A290134] GET https://vidu.test/users/2
+[F8_231A290134] HTTP 200 https://vidu.test/users/2
+00:02 +46: E:/LTDiDong/F8_231A290134/test/widget_test.dart: chi tiáº¿t khi API tĂ¡c giáº£ lá»—i hiá»‡n thĂ´ng Ä‘iá»‡p lá»—i, khĂ´ng crash
+[F8_231A290134] GET https://vidu.test/users/1
+[F8_231A290134] SocketException: SocketException: máº¥t máº¡ng
+00:03 +47: All tests passed!

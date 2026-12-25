@@ -1,0 +1,28 @@
+name: f8_231a290134
+description: "Lab F8 - Doc du lieu tu API, quan ly trang thai, build APK (INT4211, 231A290134)."
+publish_to: 'none'
+
+# Số trước dấu + là versionName, số sau là versionCode của Android.
+# Mỗi lần nộp bản mới phải tăng số sau dấu +, nếu không máy từ chối cài đè.
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.3
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  http: ^1.2.2
+  # Nâng cao: lưu bản sao ngoại tuyến bằng SQLite (nối tiếp Lab F7).
+  sqflite: ^2.4.6
+  path: ^1.9.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  sqflite_common_ffi: ^2.4.7
+
+flutter:
+  uses-material-design: true

@@ -1,0 +1,35 @@
+﻿=== mode=loi404 (may chu tra 404) ===
+12-24 01:34:41.409  7613  7613 I flutter : [F8_231A290134] GET http://10.0.2.2:8765/posts?_limit=30
+12-24 01:34:42.400  7613  7613 I flutter : [F8_231A290134] HTTP 404 http://10.0.2.2:8765/posts?_limit=30
+
+=== mode=loi503 ===
+12-24 01:35:25.117  7716  7716 I flutter : [F8_231A290134] GET http://10.0.2.2:8765/posts?_limit=30
+12-24 01:35:26.094  7716  7716 I flutter : [F8_231A290134] HTTP 503 http://10.0.2.2:8765/posts?_limit=30
+
+=== mode=loi403 ===
+12-24 01:35:36.173  7813  7813 I flutter : [F8_231A290134] GET http://10.0.2.2:8765/posts?_limit=30
+12-24 01:35:37.176  7813  7813 I flutter : [F8_231A290134] HTTP 403 http://10.0.2.2:8765/posts?_limit=30
+
+=== mode=json_hong ===
+12-24 01:35:47.498  7905  7905 I flutter : [F8_231A290134] GET http://10.0.2.2:8765/posts?_limit=30
+12-24 01:35:48.591  7905  7905 I flutter : [F8_231A290134] HTTP 200 http://10.0.2.2:8765/posts?_limit=30
+
+=== mode=sai_dang ===
+12-24 01:35:58.758  7999  7999 I flutter : [F8_231A290134] GET http://10.0.2.2:8765/posts?_limit=30
+12-24 01:35:59.191  7999  7999 I flutter : [F8_231A290134] HTTP 200 http://10.0.2.2:8765/posts?_limit=30
+
+=== mode=ngat ===
+12-24 01:36:09.755  8092  8092 I flutter : [F8_231A290134] GET http://10.0.2.2:8765/posts?_limit=30
+12-24 01:36:10.758  8092  8092 I flutter : [F8_231A290134] ClientException: ClientException: Connection closed before full header was received, uri=http://10.0.2.2:8765/posts?_limit=30
+
+=== mode=rong ===
+12-24 01:36:20.818  8191  8191 I flutter : [F8_231A290134] GET http://10.0.2.2:8765/posts?_limit=30
+12-24 01:36:21.792  8191  8191 I flutter : [F8_231A290134] HTTP 200 http://10.0.2.2:8765/posts?_limit=30
+
+=== mode=binhthuong&treBai=17000 (qua han cho 15s) ===
+12-24 01:36:50.747  8287  8287 I flutter : [F8_231A290134] GET http://10.0.2.2:8765/posts?_limit=30
+12-24 01:37:05.809  8287  8287 I flutter : [F8_231A290134] TimeoutException: TimeoutException after 0:00:15.000000: Future not completed
+
+=== mode=airplane ON (SocketException, debug in logcat) ===
+12-24 01:37:32.314  8493  8493 I flutter : [F8_231A290134] GET http://10.0.2.2:8765/posts?_limit=30
+12-24 01:37:32.607  8493  8493 I flutter : [F8_231A290134] SocketException: ClientException with SocketException: Connection failed (OS Error: Network is unreachable, errno = 101), address = 10.0.2.2, port = 8765, uri=http://10.0.2.2:8765/posts?_limit=30

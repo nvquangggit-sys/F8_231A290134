@@ -1,0 +1,21 @@
+﻿=== Cau truc bang trong f8_tin_tuc_cache.db (keo tu may ao, khong sua) ===
+CREATE TABLE android_metadata (locale TEXT);
+CREATE TABLE bai_viet_cache (
+              id INTEGER PRIMARY KEY,
+              id_tac_gia INTEGER NOT NULL,
+              tieu_de TEXT NOT NULL,
+              noi_dung TEXT NOT NULL,
+              luu_luc TEXT NOT NULL
+            );
+
+=== So ban ghi ===
+30
+
+=== Thoi diem luu (ISO UTC) ===
+2026-12-23T18:32:01.570777Z
+
+=== 3 ban ghi dau ===
+1|1|sunt aut facere repellat provident occaecati excep
+2|1|qui est esse
+3|1|ea molestias quasi exercitationem repellat qui ips
+
