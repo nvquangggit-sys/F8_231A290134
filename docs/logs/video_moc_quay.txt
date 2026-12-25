@@ -1,0 +1,25 @@
+# Moc thoi gian thuc (giay, tu luc bat dau screenrecord) - tools/quay_video.ps1
+# Day la dong ho luc quay, khong phai thoi luong MP4; moi truong thoi gian tren video xem video_timeline.txt
+   1.5s  mo dau: danh sach 30 bai that tu jsonplaceholder (APK release)
+   3.1s  cuon danh sach xuong duoi
+   4.6s  cuon ve dau danh sach
+   5.7s  cham o loc de go tu khoa
+  10.1s  loc tai may: 'qui est' -> khop 1 / 30 bai viet (khong goi API)
+  14.5s  them 'zzz' -> khong co bai viet nao khop tu khoa
+  19.3s  xoa tu khoa -> danh sach 30 bai tro lai
+  21.9s  chi tiet Bai #2: co CONNECT moi -> proxy tre 3,5 giay (man hinh dang lay thong tin tac gia)
+  29.3s  chi tiet da hien tac gia: Leanne Graham + Sincere@april.biz
+  34.8s  bam Back -> ve danh sach 30 bai
+  41.8s  keo lam moi thanh cong, danh sach 30 bai giu nguyen
+  45.3s  bat che do may bay (bieu tuong may bay tren thanh trang thai)
+  50.0s  keo lam moi khi may bay that bai: SnackBar bao mat mang + danh sach cu con nguyen
+  52.0s  force-stop app, chuan bi mo lai khi van bat may bay
+  61.1s  mo lai app khi may bay: doc cache SQLite + banner 'dang xem du lieu da luu luc ...'
+  70.9s  tat may bay, mang tro lai (Wi-Fi da VALIDATED)
+  80.5s  keo lam moi thanh cong -> banner cache bien mat, danh sach 30 bai
+  84.3s  bat lai may bay
+  94.8s  mo app lan dau khi may bay + da xoa du lieu: man hinh loi mat mang + nut Thu lai
+ 103.9s  tat may bay, mang tro lai
+ 105.7s  bam nut Thu lai
+ 109.8s  Thu lai thanh cong -> danh sach 30 bai hien ra
+ 117.1s  ket thuc quay (pkill -INT screenrecord)

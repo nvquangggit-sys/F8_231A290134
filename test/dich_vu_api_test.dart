@@ -23,6 +23,19 @@ http.Response _jsonBytes(String body,
 Matcher _loiMang(String thongDiep) => isA<LoiMang>()
     .having((e) => e.thongDiep, 'thongDiep', thongDiep);
 
+/// MockClient có đánh dấu lần bị đóng để kiểm chứng DichVuApi.dong().
+class _MockClientTheoDoi extends MockClient {
+  bool daDong = false;
+
+  _MockClientTheoDoi(super.fn);
+
+  @override
+  void close() {
+    daDong = true;
+    super.close();
+  }
+}
+
 void main() {
   group('DichVuApi.layDanhSach', () {
     test('gọi đúng URL có _limit=30 và giải mã danh sách', () async {
@@ -163,6 +176,20 @@ void main() {
       );
     });
 
+    test('UTF-8 hỏng → LoiMang, không lọt FormatException', () async {
+      // Body không phải UTF-8 hợp lệ: utf8.decode ném FormatException và
+      // tầng mạng phải đổi thành LoiMang có thông điệp tiếng Việt.
+      final client = MockClient((_) async => http.Response.bytes(
+            const [0xC3, 0x28],
+            200,
+            headers: {'content-type': 'application/json'},
+          ));
+      await expectLater(
+        _api(client).layDanhSach(),
+        throwsA(_loiMang('Dữ liệu máy chủ trả về không đúng UTF-8')),
+      );
+    });
+
     test('bỏ phần tử không phải Map trong mảng một cách an toàn', () async {
       final client = MockClient((_) async => _jsonBytes(jsonEncode([
             {'id': 1, 'userId': 1, 'title': 'OK', 'body': 'B'},
@@ -211,6 +238,16 @@ void main() {
         throwsA(_loiMang('Không đọc được thông tin tác giả')),
       );
     });
+  });
+
+  test('dong() đóng http.Client bên dưới', () {
+    final client = _MockClientTheoDoi((_) async => _jsonBytes('[]'));
+    final api = DichVuApi(client: client, goc: 'https://vidu.test');
+    expect(client.daDong, isFalse);
+
+    api.dong();
+
+    expect(client.daDong, isTrue);
   });
 
   test('goc có dấu / cuối vẫn ghép URL đúng (không bị //)', () async {

@@ -257,4 +257,114 @@ void main() {
     expect(find.textContaining('Không có kết nối mạng'),
         findsOneWidget);
   });
+
+  testWidgets(
+      'kéo làm mới thất bại → giữ danh sách cũ + SnackBar; bấm Thử lại thì tải lại',
+      (tester) async {
+    var lan = 0;
+    final client = MockClient((req) async {
+      lan++;
+      if (lan == 2) throw const SocketException('mất mạng');
+      return traDanhSach([
+        if (lan >= 3)
+          {'id': 2, 'userId': 1, 'title': 'Bài mới sau làm mới', 'body': 'Mới'}
+        else
+          {'id': 1, 'userId': 1, 'title': 'Bài cũ vẫn còn', 'body': 'Cũ'},
+      ]);
+    });
+    final kho = taoKho(client);
+    addTearDown(kho.dispose);
+
+    await tester.pumpWidget(MaterialApp(home: ManDanhSach(kho: kho)));
+    await tester.pumpAndSettle();
+    expect(find.text('Bài cũ vẫn còn'), findsOneWidget);
+    expect(lan, 1);
+
+    // Kéo xuống để làm mới: lần gọi thứ 2 thất bại.
+    await tester.fling(
+        find.byKey(const Key('ds_bai_viet')), const Offset(0, 350), 1000);
+    await tester.pumpAndSettle();
+
+    expect(lan, 2);
+    expect(find.text('Bài cũ vẫn còn'), findsOneWidget);
+    expect(find.text('Không có kết nối mạng. Kiểm tra Wi-Fi hoặc 4G.'),
+        findsOneWidget);
+    final nutThuLai = find.widgetWithText(SnackBarAction, 'Thử lại');
+    expect(nutThuLai, findsOneWidget);
+
+    // Bấm Thử lại trên SnackBar: lần gọi thứ 3 thành công, danh sách đổi mới.
+    await tester.tap(nutThuLai);
+    await tester.pumpAndSettle();
+
+    expect(lan, 3);
+    expect(find.text('Bài mới sau làm mới'), findsOneWidget);
+    expect(find.text('Bài cũ vẫn còn'), findsNothing);
+    expect(find.byType(SnackBar), findsNothing);
+  });
+
+  testWidgets('bấm Back khi chi tiết đang chờ tác giả → không crash, không gọi lại API',
+      (tester) async {
+    final choTacGia = Completer<void>();
+    var lanGoiApi = 0;
+    final api = DichVuApi(
+      goc: 'https://vidu.test',
+      client: MockClient((req) async {
+        lanGoiApi++;
+        await choTacGia.future;
+        return http.Response.bytes(
+          utf8.encode(jsonEncode({
+            'id': 2,
+            'name': 'Nguyễn Văn Tác Giả',
+            'email': 'tacgia@vidu.vn',
+          })),
+          200,
+          headers: {'content-type': 'application/json'},
+        );
+      }),
+    );
+
+    await tester.pumpWidget(MaterialApp(
+      home: Builder(
+        builder: (context) => Scaffold(
+          body: Center(
+            child: ElevatedButton(
+              onPressed: () => Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => ManChiTiet(
+                    api: api,
+                    baiViet: const BaiViet(
+                      id: 5,
+                      idTacGia: 2,
+                      tieuDe: 'Tiêu đề chi tiết',
+                      noiDung: 'Nội dung chi tiết.',
+                    ),
+                  ),
+                ),
+              ),
+              child: const Text('Mở chi tiết'),
+            ),
+          ),
+        ),
+      ),
+    ));
+
+    await tester.tap(find.text('Mở chi tiết'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text('Đang lấy thông tin tác giả…'), findsOneWidget);
+    expect(lanGoiApi, 1);
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
+    expect(find.text('Đang lấy thông tin tác giả…'), findsNothing);
+    expect(find.text('Mở chi tiết'), findsOneWidget);
+
+    // Request tác giả hoàn tất SAU khi màn hình chi tiết đã bị huỷ.
+    choTacGia.complete();
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(lanGoiApi, 1);
+  });
 }

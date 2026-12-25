@@ -22,7 +22,7 @@ làm mới thành công, banner biến mất.
 | Báo cáo (PDF) | [`docs/BaoCao_LabF8_231A290134.pdf`](docs/BaoCao_LabF8_231A290134.pdf) |
 | Báo cáo (Word) | [`docs/BaoCao_LabF8_231A290134.docx`](docs/BaoCao_LabF8_231A290134.docx) |
 | APK release | [`apk/F8_231A290134_release.apk`](apk/F8_231A290134_release.apk) |
-| Video demo (1 phút 14 giây) | [`docs/F8_231A290134_demo.mp4`](docs/F8_231A290134_demo.mp4) |
+| Video demo (1 phút 50 giây) | [`docs/F8_231A290134_demo.mp4`](docs/F8_231A290134_demo.mp4) |
 
 ## Chức năng
 
@@ -45,8 +45,10 @@ làm mới thành công, banner biến mất.
   không crash, không có `setState after dispose` (kho kiểm tra `_daDong`/`mounted`).
 - **APK release có quyền INTERNET** — `android/app/src/main/AndroidManifest.xml` khai báo
   `INTERNET` + `ACCESS_NETWORK_STATE`; đã cài bản release lên máy ảo và gọi API thật thành công.
-- **Kiểm thử** — `flutter analyze` sạch, **47 bài `flutter test`** đều qua (model, tầng API với
-  `MockClient`, kho + cache SQLite thật qua `sqflite_common_ffi`, widget test).
+- **Kiểm thử** — `flutter analyze` sạch, **51 bài `flutter test`** đều qua (model, tầng API với
+  `MockClient`, kho + cache SQLite thật qua `sqflite_common_ffi`, widget test). Có ca riêng cho
+  UTF-8 hỏng, `DichVuApi.dong()`, kéo làm mới thất bại (giữ danh sách + `SnackBar` + **Thử lại**)
+  và bấm Back khi chi tiết còn chờ tác giả.
 
 ## Cấu trúc mã nguồn
 
@@ -60,10 +62,10 @@ lib/
 └── state/kho_bai_viet.dart   # ChangeNotifier: trạng thái, lọc, tải, đọc/ghi cache
 test/
 ├── bai_viet_test.dart        # 6 bài: fromJson an toàn kiểu, giữ tiếng Việt
-├── dich_vu_api_test.dart     # 16 bài: URL, UTF-8, đủ nhánh lỗi, tác giả
+├── dich_vu_api_test.dart     # 18 bài: URL, UTF-8, đủ nhánh lỗi, tác giả, UTF-8 hỏng, đóng client
 ├── kho_bai_viet_test.dart    # 12 bài: trạng thái, lọc, làm mới, cache, dispose
 ├── kho_cache_test.dart       # 6 bài: ghi/đọc/xoá/thay thế trên SQLite thật (FFI)
-└── widget_test.dart          # 7 bài: giao diện, 4 trạng thái, lọc, chi tiết, banner cache
+└── widget_test.dart          # 9 bài: 4 trạng thái, lọc, chi tiết, banner cache, làm mới lỗi, Back khi chờ
 tools/
 ├── server_thu_nghiem.js      # máy chủ giả lập (Node) cho kiểm thử bổ sung — không nằm trong APK
 ├── proxy_noi.js              # proxy CONNECT cục bộ cho riêng máy ảo trên máy này
@@ -90,7 +92,7 @@ DichVuApi (http, timeout 15s) ──► https://jsonplaceholder.typicode.com
 ```bash
 flutter pub get
 flutter run                     # debug trên máy ảo/máy thật
-flutter test                    # 47 bài
+flutter test                    # 51 bài
 flutter build apk --release     # build/app/outputs/flutter-apk/app-release.apk
 ```
 
@@ -156,7 +158,7 @@ Analyzing F8_231A290134...
 No issues found!
 
 $ flutter test
-00:03 +47: All tests passed!
+00:08 +51: All tests passed!
 ```
 
 ```
@@ -173,13 +175,28 @@ Bản release đã được cài trên máy ảo (không có cờ `debuggable`) 
 
 ## Video demo
 
-`docs/F8_231A290134_demo.mp4` — dài **1:14** (74,465 giây, yêu cầu ≤ 2 phút), quay liên tục
-bằng `adb shell screenrecord` trên APK release, không cắt ghép. Nội dung: danh sách 30 bài thật
-→ mở chi tiết thấy nhịp chờ tác giả → lọc tại máy → kéo làm mới → bật máy bay kéo làm mới thất
-bại (giữ danh sách cũ + SnackBar) → mở lại app khi máy bay (banner cache SQLite) → tắt máy bay,
-kéo làm mới, banner tắt → bật lại máy bay, xoá dữ liệu, mở lần đầu thấy màn hình lỗi mất mạng →
-tắt máy bay, bấm Thử lại ra danh sách. Mốc thời gian trong lúc quay:
-[`docs/logs/video_timeline.txt`](docs/logs/video_timeline.txt).
+`docs/F8_231A290134_demo.mp4` — dài **1:50** (110,585 giây, yêu cầu ≤ 2 phút), 3.894.728 bytes
+(SHA-256 `83AD727E…0461`), quay liên tục bằng `adb shell screenrecord --size 720x1600
+--bit-rate 3000000` trên APK release, không cắt ghép. Diễn biến theo **thời lượng thật của
+video** (đọc từ khung hình, bảng đầy đủ ở [`docs/logs/video_timeline.txt`](docs/logs/video_timeline.txt)):
+danh sách 30 bài thật, cuộn xuống/ lên → lọc tại máy “qui est” (1/30 bài) → “qui estzzz” (khối
+rỗng) → xoá từ khoá (30 bài) → mở bài #2, “Đang lấy thông tin tác giả…” (proxy giữ kết nối 3,5 s)
+→ Leanne Graham · Sincere@april.biz → Back → kéo làm mới thành công → bật máy bay (biểu tượng
+máy bay từ 42,6 s), kéo làm mới thất bại: giữ danh sách cũ + `SnackBar` báo mất mạng → mở lại app
+khi đang bật máy bay: đọc cache SQLite + banner “Đang xem dữ liệu đã lưu lúc 25/12/2026 14:01:48
+(không có mạng).” → tắt máy bay, có Wi-Fi, kéo làm mới (proxy giữ kết nối 1,2 s cho vòng xoay)
+→ banner biến mất → bật lại máy bay, xoá dữ liệu, mở lần đầu: màn hình lỗi mất mạng + **Thử
+lại** → tắt máy bay (màn hình lỗi vẫn giữ nguyên), bấm **Thử lại**: “Đang tải bài viết…” → danh
+sách 30 bài hiện ra và giữ tới hết video (110,585 s).
+
+- Mốc **đồng hồ thực lúc quay** (máy chủ) ở [`docs/logs/video_moc_quay.txt`](docs/logs/video_moc_quay.txt);
+  máy ảo chạy chậm hơn đồng hồ thực nên hai bộ mốc không trùng nhau — bảng trong báo cáo và
+  `video_timeline.txt` luôn dùng **thời lượng video**.
+- Kiểm tra thời lượng: [`docs/logs/video_kiemtra.txt`](docs/logs/video_kiemtra.txt);
+  trích log proxy của lần quay: [`docs/logs/video_proxy.log`](docs/logs/video_proxy.log).
+- Lưu ý minh bạch: video có lúc hiện thanh “ADB Keyboard {ON}” khi gõ phím; banner cache ghi mốc
+  `25/12/2026 14:01:48` của lần quay này (khác mốc `24/12/2026 01:32:01` ở ảnh 15 vì khác phiên
+  chạy); các đoạn chờ mạng sau khi tắt máy bay là thời gian thật của máy ảo.
 
 ## Minh chứng (docs/)
 
@@ -189,7 +206,9 @@ tắt máy bay, bấm Thử lại ra danh sách. Mốc thời gian trong lúc qu
 - [`docs/logs/`](docs/logs) — log `flutter analyze` / `flutter test` / build, `aapt dump badging`,
   `dumpsys package` (quyền INTERNET `granted=true`), logcat các nhánh lỗi, logcat Back khi đang
   tải, log proxy CONNECT tới `jsonplaceholder.typicode.com:443`, kết quả kiểm tra SQLite cache,
-  thời lượng video.
+  kiểm tra thời lượng video (`video_kiemtra.txt`), mốc video theo thời lượng thật
+  (`video_timeline.txt`), mốc đồng hồ thực lúc quay (`video_moc_quay.txt`) và trích log proxy của
+  lần quay (`video_proxy.log`).
 - Báo cáo chi tiết: [`docs/BaoCao_LabF8_231A290134.pdf`](docs/BaoCao_LabF8_231A290134.pdf) /
   [`.docx`](docs/BaoCao_LabF8_231A290134.docx) (nguồn Markdown:
   [`docs/BaoCao_LabF8_231A290134.md`](docs/BaoCao_LabF8_231A290134.md)).
@@ -202,8 +221,9 @@ tắt máy bay, bấm Thử lại ra danh sách. Mốc thời gian trong lúc qu
   giữa app và jsonplaceholder**, không cài chứng chỉ, không sửa APK/mã app. Log proxy ghi rõ các
   lần `CONNECT 104.21.59.19:443` / `172.67.167.151:443` từ app release.
 - Để chụp trạng thái “đang tải” và thử Back khi đang tải, proxy có tham số tạm hoãn mở kết nối
-  `/__tre?ms=...` (chỉ ảnh hưởng thời gian, không đổi dữ liệu). Máy chủ Node cũng có `treBai`,
-  `treTacGia` cho cùng mục đích.
+  `/__tre?ms=...` (chỉ ảnh hưởng thời gian, không đổi dữ liệu): video dùng 3,5 giây cho lần lấy
+  tác giả ở màn chi tiết (21,0–25,4 s) và 1,2 giây cho lần kéo làm mới danh sách cache
+  (72,4–76,2 s). Máy chủ Node cũng có `treBai`, `treTacGia` cho cùng mục đích.
 - Log `debugPrint('[F8_231A290134] ...')` chỉ chạy trong `kDebugMode`; bản release không in log
   và không thay đổi hành vi.
 

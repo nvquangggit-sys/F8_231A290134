@@ -58,9 +58,9 @@ Mọi minh chứng (ảnh, log, video, APK release) đều nằm trong repo.
 
 | # | Yêu cầu (thang điểm) | Đã làm | Minh chứng |
 |---|---|---|---|
-| 1 | Lớp `DichVuApi` riêng, màn hình không chứa URL nào (1,5 đ) | `lib/data/dich_vu_api.dart` là nơi duy nhất có URL gốc, đường dẫn `/posts`, `/users/{id}` và `jsonDecode`/`utf8.decode`; `main.dart`, `kho_bai_viet.dart` chỉ gọi `layDanhSach()` / `layTacGia(id)`. | Mục 3; `dich_vu_api_test.dart` (16 bài); cấu trúc mã nguồn ở Mục 2 |
+| 1 | Lớp `DichVuApi` riêng, màn hình không chứa URL nào (1,5 đ) | `lib/data/dich_vu_api.dart` là nơi duy nhất có URL gốc, đường dẫn `/posts`, `/users/{id}` và `jsonDecode`/`utf8.decode`; `main.dart`, `kho_bai_viet.dart` chỉ gọi `layDanhSach()` / `layTacGia(id)`. | Mục 3; `dich_vu_api_test.dart` (18 bài); cấu trúc mã nguồn ở Mục 2 |
 | 2 | Bắt đủ: mất mạng / quá hạn chờ / 404 / 5xx, mỗi loại một thông điệp riêng (1,5 đ) | `on SocketException`, `TimeoutException`, `http.ClientException`, `if (statusCode == 404)`, `>= 500`, HTTP khác, JSON/UTF-8 hỏng — mỗi nhánh một câu tiếng Việt riêng. | Mục 3 và Mục 10; Hình 17–25; `logcat_harness_loi.txt`; `dich_vu_api_test.dart` |
-| 3 | Đủ bốn trạng thái chờ / lỗi / rỗng / có dữ liệu (1,0 đ) | Enum `TrangThai { banDau, dangTai, xong, loi }`; giao diện có vòng xoay “Đang tải bài viết…”, khối lỗi + nút Thử lại, khối rỗng (2 câu theo ngữ cảnh), danh sách. | Hình 1–2, 3, 23; `widget_test.dart` (7 bài) |
+| 3 | Đủ bốn trạng thái chờ / lỗi / rỗng / có dữ liệu (1,0 đ) | Enum `TrangThai { banDau, dangTai, xong, loi }`; giao diện có vòng xoay “Đang tải bài viết…”, khối lỗi + nút Thử lại, khối rỗng (2 câu theo ngữ cảnh), danh sách. | Hình 1–2, 3, 23; `widget_test.dart` (9 bài) |
 | 4 | `ChangeNotifier` + `ListenableBuilder` cho danh sách chính (1,5 đ) | `KhoBaiViet extends ChangeNotifier`; `ManDanhSach` bọc đúng phần `body` bằng `ListenableBuilder`; lọc và tải nằm trong kho. | Mục 4; `kho_bai_viet_test.dart` (12 bài) |
 | 5 | Kéo để làm mới, giữ dữ liệu cũ khi làm mới thất bại (1,0 đ) | `RefreshIndicator` gọi `tai(lamMoi: true)`; khi lỗi và đã có dữ liệu thì giữ nguyên danh sách, hiện `SnackBar` kèm Thử lại. | Hình 5–6; `widget_test.dart`; `kho_bai_viet_test.dart` |
 | 6 | Màn hình chi tiết gọi thêm API, dùng `FutureBuilder` đúng cách (1,0 đ) | `ManChiTiet` tạo `_tacGia = _api.layTacGia(...)` một lần trong `initState`, truyền vào `FutureBuilder<TacGia>`; có nhánh chờ / lỗi / có dữ liệu; Back khi đang tải không crash. | Hình 9–12; `logcat_back_khong_crash.txt` |
@@ -68,7 +68,7 @@ Mọi minh chứng (ảnh, log, video, APK release) đều nằm trong repo.
 | 8 | Nâng cao: lưu bản sao ngoại tuyến bằng sqflite (1,0 đ) | `lib/data/kho_cache.dart` + bảng `bai_viet_cache` (`f8_tin_tuc_cache.db`); ghi sau mỗi lần tải; đọc khi mở app mất mạng, hiện banner “Đang xem dữ liệu đã lưu lúc … (không có mạng).”; tắt banner khi có mạng. | Hình 15–16; `cache_sqlite_kiemchung.txt`; `kho_cache_test.dart`; `kho_bai_viet_test.dart` |
 
 **Sản phẩm bắt buộc:** repo nguồn (thư mục này), APK release (`apk/F8_231A290134_release.apk`),
-báo cáo Word/PDF (tệp này), video 1 phút 14 giây (`docs/F8_231A290134_demo.mp4`).
+báo cáo Word/PDF (tệp này), video 1 phút 50 giây (`docs/F8_231A290134_demo.mp4`).
 
 **Vài điểm khác mã mẫu trong hướng dẫn:**
 
@@ -99,7 +99,7 @@ lib/
 │   ├── dich_vu_api.dart      # URL + http + utf8.decode + jsonDecode + phân loại lỗi
 │   └── kho_cache.dart        # SQLite: bảng bai_viet_cache, ghi/đọc/xoá
 └── state/kho_bai_viet.dart   # ChangeNotifier: trạng thái, lọc, tải, đọc/ghi cache
-test/                         # 47 bài kiểm thử (5 tệp)
+test/                         # 51 bài kiểm thử (5 tệp)
 android/app/src/main/AndroidManifest.xml   # INTERNET + ACCESS_NETWORK_STATE + nhãn app
 tools/                        # server_thu_nghiem.js, proxy_noi.js, quay_video.ps1, đo MP4
 ```
@@ -429,25 +429,28 @@ application-label:'F8 Tin tức 231A290134'
 ```
 $ flutter analyze
 Analyzing F8_231A290134...
-No issues found! (ran in 5.8s)
+No issues found! (ran in 9.0s)
 
 $ flutter test
-00:03 +47: All tests passed!
+00:08 +51: All tests passed!
 ```
 
-47 bài chia theo tệp: `bai_viet_test.dart` (6), `dich_vu_api_test.dart` (16),
-`kho_cache_test.dart` (6), `kho_bai_viet_test.dart` (12), `widget_test.dart` (7). Trong đó:
+51 bài chia theo tệp: `bai_viet_test.dart` (6), `dich_vu_api_test.dart` (18),
+`kho_cache_test.dart` (6), `kho_bai_viet_test.dart` (12), `widget_test.dart` (9). Trong đó:
 
 - `dich_vu_api_test.dart` dùng `MockClient` kiểm tra URL có `_limit=30`, giải mã UTF-8 khi
   header không ghi charset, `SocketException`, `TimeoutException`, `ClientException`, 404, 500,
-  503, 403, JSON hỏng, JSON sai dạng, UTF-8 hỏng, `layTacGia` thành công/lỗi, và `dong()` đóng
-  client. Log `[F8_231A290134]` xuất hiện trong `flutter_test.txt` chứng minh đúng nhánh được gọi.
+  503, 403, JSON hỏng, JSON sai dạng, **UTF-8 hỏng** (không lọt `FormatException`),
+  `layTacGia` thành công/lỗi, và `dong()` đóng client (`MockClient` đánh dấu `daDong`). Log
+  `[F8_231A290134]` xuất hiện trong `flutter_test.txt` chứng minh đúng nhánh được gọi.
 - `kho_bai_viet_test.dart` kiểm tra trạng thái ban đầu/đang tải/xong/lỗi, lọc không gọi API,
   kéo làm mới giữ dữ liệu cũ, SnackBar/lỗi được xoá, cache fallback, tắt cờ cache khi mạng trở
   lại, `dispose` giữa lúc tải không gọi `notifyListeners`.
 - `widget_test.dart` dùng `_CacheGia` kế thừa `KhoCache` (không đụng SQLite thật trong vòng async
   giả của Flutter) để kiểm tra giao diện: dang_tai, danh sách + lọc, lỗi + Thử lại, rỗng, banner
-  cache, chi tiết chờ → có tác giả, chi tiết lỗi tác giả.
+  cache, chi tiết chờ → có tác giả, chi tiết lỗi tác giả, **kéo làm mới thất bại → giữ danh sách
+  cũ + SnackBar rồi bấm Thử lại (gọi lại API, danh sách mới)**, và **bấm Back khi chi tiết đang
+  chờ tác giả → không crash, không gọi lại API**.
 
 ## 9.2. Bảng 10 tình huống kiểm thử (kết quả thật)
 
@@ -633,27 +636,47 @@ bấm Thử lại — danh sách hiện lại. Các ca 4–8 đã được chụ
 
 # 12. Video demo
 
-- Tệp: `docs/F8_231A290134_demo.mp4` — **1 phút 14 giây** (74,465 giây; yêu cầu ≤ 2 phút),
-  kích thước 1.852.752 bytes, quay bằng `adb shell screenrecord --size 720x1600 --bit-rate
-  2500000` trên **APK release**, không cắt ghép. Thời lượng đọc từ hộp `mvhd` của MP4 bằng
-  `tools/do_thoi_luong_mp4.js` (`docs/logs/video_kiemtra.txt`).
-- Kịch bản quay nằm trong `tools/quay_video.ps1`; mốc thời gian thực khi quay ở
-  `docs/logs/video_timeline.txt`.
+- Tệp: `docs/F8_231A290134_demo.mp4` — **1 phút 50 giây** (110,585 giây; yêu cầu ≤ 2 phút),
+  3.894.728 bytes, SHA-256 `83AD727E58DBD6F23D3D34E7A26910C07574EEC394C4C698D00DF40C18068461`.
+  Quay liên tục bằng `adb shell screenrecord --size 720x1600 --bit-rate 3000000 --time-limit 124`
+  trên **APK release** (đúng tệp ở Mục 8, không build lại mã nguồn), không cắt ghép.
+  `ffmpeg -i` xác nhận H.264, 720×1600, `Duration: 00:01:50.59`; hộp `mvhd` đọc bằng
+  `tools/do_thoi_luong_mp4.js` cho `1105855` tick / `timescale 10000` = 110,585 giây
+  (`docs/logs/video_kiemtra.txt`).
+- Kịch bản quay là `tools/quay_video.ps1` (chờ giao diện thật qua `uiautomator dump`, không ngủ
+  cố định sau `pm clear`). Video bắt đầu sau khi danh sách 30 bài thật đã hiện; mọi thao tác đều
+  chạy trên APK release + API thật (không dùng debug harness).
+- **Bảng dưới đây tính theo thời lượng thật của video** (giây, đọc từ khung hình; bảng đầy đủ ở
+  `docs/logs/video_timeline.txt`), không phải đồng hồ thực lúc quay (`docs/logs/video_moc_quay.txt`)
+  vì máy ảo chạy chậm hơn đồng hồ thực và độ lệch thay đổi theo tải.
 
-| Thời điểm (đồng hồ lúc quay) | Nội dung trên màn hình |
+| Thời lượng video | Nội dung trên màn hình |
 |---|---|
-| 0–4 giây | Danh sách 30 bài thật; cuộn xuống |
-| 4–19 giây | Bấm bài #2 → “Đang lấy thông tin tác giả…” (proxy trễ 2,5 giây) → hiện tên + email tác giả; quay lại |
-| 20–26 giây | Gõ “qui est” → “Khớp 1 / 30 bài viết”; xoá từ khoá → 30 bài trở lại |
-| 27–31 giây | Kéo làm mới: vòng xoay trên danh sách cũ rồi tải lại xong |
-| 32–41 giây | Bật chế độ máy bay (biểu tượng máy bay), kéo làm mới → thất bại, danh sách cũ còn nguyên + `SnackBar` báo mất mạng |
-| 42–51 giây | Force-stop rồi mở lại app khi đang bật máy bay → danh sách đọc từ cache SQLite + banner “Đang xem dữ liệu đã lưu lúc … (không có mạng).” |
-| 51–60 giây | Tắt máy bay, chờ có mạng, kéo làm mới → banner cache biến mất |
-| 60–79 giây | Bật lại máy bay, xoá dữ liệu, mở app lần đầu → màn hình lỗi “Không có kết nối mạng. Kiểm tra Wi-Fi hoặc 4G.” + nút Thử lại; tắt máy bay, chờ có mạng |
-| 79–87 giây | Bấm **Thử lại** → danh sách 30 bài hiện ra; kết thúc |
+| 0,0–4,4 s | Danh sách 30 bài thật (`Tổng 30 bài viết`); cuộn xuống rồi về đầu (0,5–3,4 s) |
+| 4,5–6,4 s | Chạm ô lọc, bàn phím ADB Keyboard hiện, gõ “qui est” |
+| 6,5–14,8 s | Lọc tại máy: “qui est” → `Khớp 1 / 30 bài viết` (chỉ bài #2); thêm “zzz” → `Không có bài viết nào khớp từ khóa.` |
+| 15,0–20,8 s | Xoá từ khoá → 30 bài trở lại; bàn phím ẩn từ 18,0 s |
+| 20,9–25,5 s | Mở bài #2: `Bài #2` + `Đang lấy thông tin tác giả…` (proxy giữ kết nối mới 3,5 s — `/__tre?ms=3500`) |
+| 25,6–30,7 s | Hiện tác giả `Leanne Graham` + `Sincere@april.biz` (từ `/users/2`) |
+| 30,8–39,8 s | Bấm Back → danh sách; kéo làm mới thành công, vòng xoay `RefreshIndicator` trên danh sách cũ (34,4–39,8 s), không có SnackBar |
+| 40,0–42,4 s | Danh sách 30 bài, thanh trạng thái Wi-Fi |
+| 42,6–45,6 s | Bật chế độ máy bay: biểu tượng máy bay xuất hiện (42,6 s); kéo làm mới thất bại (vòng xoay 45,4–45,6 s) |
+| 45,8–51,6 s | Danh sách cũ còn nguyên + `SnackBar` “Không có kết nối mạng. Kiểm tra Wi-Fi hoặc 4G.” + nút **Thử lại** |
+| 51,8–57,2 s | Force-stop → màn hình chính (51,8–52,8 s) → mở lại app: splash Flutter (53,0–57,2 s), vẫn bật máy bay |
+| 57,4–70,0 s | Đọc cache SQLite: danh sách 30 bài + banner “Đang xem dữ liệu đã lưu lúc 25/12/2026 14:01:48 (không có mạng).”; tắt máy bay theo kịch bản (biểu tượng máy bay mất khoảng 60–64 s, vạch sóng trở lại 64,6 s, Wi-Fi 69,6 s, có mạng 70,0 s); banner vẫn còn |
+| 72,4–76,2 s | Kéo làm mới danh sách cache (proxy giữ kết nối mới 1,2 s — `/__tre?ms=1200`): vòng xoay trên nền banner; banner vẫn hiển thị trong lúc tải |
+| 76,4–84,6 s | Banner biến mất; danh sách 30 bài mới; không còn SnackBar |
+| 84,8–91,0 s | Màn hình chính (84,8–86,6 s) → mở lại app: splash Flutter (86,8–91,0 s) |
+| 91,2–103,2 s | Xoá dữ liệu, mở app lần đầu khi bật máy bay: màn hình lỗi “Không có kết nối mạng. Kiểm tra Wi-Fi hoặc 4G.” + nút **Thử lại**; máy bay vẫn bật (biểu tượng máy bay đến ~95,0 s), sau đó hệ thống tắt máy bay và mạng trở lại (vạch sóng ~96,5 s, Wi-Fi ~102 s) nhưng màn hình lỗi vẫn giữ nguyên |
+| 103,4–106,2 s | Bấm **Thử lại**: vòng xoay + “Đang tải bài viết…” |
+| 106,4–110,585 s | Danh sách 30 bài thật hiện ra (`Tổng 30 bài viết`), giữ nguyên tới hết video |
 
 Video đáp ứng yêu cầu “có cảnh bật chế độ máy bay để chứng minh phần xử lý lỗi” (cả khi đã có
-dữ liệu lẫn khi mở lần đầu) và minh hoạ thêm bài nâng cao cache ngoại tuyến.
+dữ liệu lẫn khi mở lần đầu), minh hoạ lọc tại máy, chi tiết tác giả, kéo làm mới và cache ngoại
+tuyến SQLite. Log proxy của đúng lần quay (`docs/logs/video_proxy.log`) ghi `TRE 3500` lúc
+`07:01:30.892Z`, `TRE 1200` lúc `07:02:22.029Z`, các `CONNECT 172.67.167.151:443` /
+`104.21.59.19:443` và khoảng không có `CONNECT` nào tới jsonplaceholder trong lúc đọc cache
+(07:01:47Z–07:02:24Z, tương ứng khoảng 38–75 s của video).
 
 # 13. Ghi chú minh bạch về môi trường và phạm vi kiểm thử
 
@@ -665,22 +688,35 @@ dữ liệu lẫn khi mở lần đầu) và minh hoạ thêm bài nâng cao cac
    jsonplaceholder**, không cài chứng chỉ, không giải mã, không sửa APK/mã nguồn. Log proxy ghi
    `CONNECT 104.21.59.19:443` / `172.67.167.151:443`. Khi giảng viên cài APK lên máy thật hoặc
    máy ảo có mạng 443 bình thường, app gọi thẳng API, không cần proxy.
-2. **Độ trễ nhân tạo để chụp ảnh.** Để thấy vòng xoay “đang tải” và bấm Back kịp lúc, proxy có
-   tham số `/__tre?ms=...` hoãn mở kết nối mới (chỉ thời gian, không đổi dữ liệu); máy chủ Node
-   có `treBai`, `treTacGia`, `treBai=17000` cho ca quá hạn chờ. Trong video, độ trễ 2,5 giây
-   dùng cho màn chi tiết; các thao tác khác không đặt trễ.
+2. **Độ trễ nhân tạo để chụp ảnh/quay video.** Để thấy vòng xoay “đang tải” và bấm Back kịp
+   lúc, proxy có tham số `/__tre?ms=...` hoãn mở kết nối mới (chỉ thời gian, không đổi dữ liệu);
+   máy chủ Node có `treBai`, `treTacGia`, `treBai=17000` cho ca quá hạn chờ. Trong video: 3,5
+   giây cho kết nối mới lấy tác giả ở màn chi tiết (hiện “Đang lấy thông tin tác giả…” 21,0–25,4
+   s) và 1,2 giây cho kết nối mới khi kéo làm mới danh sách cache (vòng xoay 72,4–76,2 s); các
+   thao tác khác không đặt trễ.
 3. **Ca 9 và các ca lỗi bổ sung dùng bản debug harness.** APK debug harness (171,79 MB) không
    đưa lên GitHub; chỉ có mã nguồn và `tools/server_thu_nghiem.js` để tái tạo bằng
    `flutter build apk --debug --dart-define=API_GOC=http://10.0.2.2:8765`. Bản release nộp bài
    chỉ gọi `https://jsonplaceholder.typicode.com`.
 4. **Log `debugPrint` chỉ có trong debug.** Bản release không in log; mọi kết luận về release
    dựa trên ảnh chụp, log proxy, `aapt`/`dumpsys` và thao tác thật trên máy ảo.
-5. **Một số lần chụp có thanh “ADB Keyboard {ON}”** ở đáy màn hình (Hình 12) do bàn phím ảo của
-   adb; không ảnh hưởng nội dung chứng minh.
+5. **Thanh “ADB Keyboard {ON}”** ở đáy màn hình (Hình 12) do bàn phím ảo của adb; trong video
+   thanh này hiện lúc gõ từ khoá (5,0–17,5 s) và khi quay lại từ màn chi tiết do ô lọc lấy lại
+   tiêu điểm (31,0–51,6 s); không ảnh hưởng nội dung chứng minh.
 6. **Địa chỉ IP** trong log proxy (104.21.59.19, 172.67.167.151) là IP CDN của
    `jsonplaceholder.typicode.com` tại thời điểm kiểm thử.
 7. **Lịch sử git:** mã nguồn, báo cáo, ảnh, video và APK release nằm trong repo
    `F8_231A290134`. Không có thư mục nào của đồ án `INT4211-Nhom555-555Rental` bị chỉnh sửa.
+8. **Riêng bản quay video cuối (take 3).** Đồng hồ thực của máy chủ lúc quay
+   (`docs/logs/video_moc_quay.txt`) chạy nhanh hơn đồng hồ máy ảo nên **không dùng mốc thực để
+   cắt hay đọc mốc video**; mốc trong Mục 12 đọc từ khung hình (`video_timeline.txt`). Banner
+   cache trong video ghi `25/12/2026 14:01:48` — thời điểm lưu thật của phiên quay này; ảnh 15
+   ghi `24/12/2026 01:32:01` của phiên chụp trước, khác phiên nên khác mốc, không phải sai lệch
+   số liệu. Khi mở lại app lúc 57,4 s, chế độ máy bay vẫn bật (chỉ có pin trên thanh trạng thái,
+   không có Wi-Fi/sóng, proxy không có `CONNECT` mới); vạch sóng trở lại lúc 64,6 s, Wi-Fi trở
+   lại 69,6 s và có mạng (VALIDATED) lúc 70,0 s, rồi mới kéo làm mới ở 72,4 s. Tương tự, màn
+   hình lỗi lúc 91,2 s vẫn giữ nguyên khi mạng trở lại (~96,5–102 s) cho tới khi người dùng bấm
+   **Thử lại** lúc ~103,3 s. Video không cắt ghép; các đoạn chờ là thời gian thật của máy ảo.
 
 # 14. Kết luận
 
@@ -689,8 +725,8 @@ với đủ nhánh lỗi và thông điệp riêng; kho trạng thái `KhoBaiVie
 `ListenableBuilder` với bốn trạng thái; kéo làm mới giữ dữ liệu cũ và báo `SnackBar`; màn hình
 chi tiết gọi API thứ hai bằng `FutureBuilder` tạo trong `initState`, an toàn khi Back lúc đang
 tải; APK release có quyền `INTERNET`, cài được và gọi API thật; bài nâng cao cache SQLite giúp
-mở app ngoại tuyến vẫn xem được dữ liệu cũ kèm thời điểm lưu. 47 bài kiểm thử tự động và bộ 28
-ảnh + log + video làm minh chứng cho từng tình huống.
+mở app ngoại tuyến vẫn xem được dữ liệu cũ kèm thời điểm lưu. 51 bài kiểm thử tự động và bộ 28
+ảnh + log + video (1:50) làm minh chứng cho từng tình huống.
 
 Hướng phát triển tiếp: thêm nút xoá cache hoặc banner có nút “Thử lại” ngay trên banner; lưu
 riêng từng bài/tác giả; phân trang `_page`/`_limit` khi cuộn; dùng `provider` hoặc `InheritedNotifier`
@@ -763,7 +799,7 @@ node tools/do_thoi_luong_mp4.js docs/F8_231A290134_demo.mp4
 | Tệp | Nội dung |
 |---|---|
 | `flutter_analyze.txt` | `flutter analyze` — No issues found! |
-| `flutter_test.txt` | `flutter test` — 47 bài qua |
+| `flutter_test.txt` | `flutter test` — 51 bài qua (`00:08 +51: All tests passed!`) |
 | `flutter_build_release.txt`, `flutter_build_debug_harness.txt`, `flutter_build_debug.txt` | Log build APK |
 | `aapt_badging_release.txt`, `android_manifest_release.txt` | Thông tin package, quyền INTERNET trong APK release |
 | `sha256_release_apk.txt` | SHA-256 APK release |
@@ -775,7 +811,10 @@ node tools/do_thoi_luong_mp4.js docs/F8_231A290134_demo.mp4
 | `logcat_harness_loi.txt` | Logcat 9 ca lỗi bổ sung (404, 503, 403, JSON hỏng, sai dạng, ngắt, rỗng, timeout, SocketException) |
 | `may_chu_thu_nghiem.log` | Log máy chủ Node thử nghiệm (mode, request) |
 | `emulator_boot.log`, `emulator_boot.err.log` | Log khởi động máy ảo (có dòng `-http-proxy`/system image) |
-| `video_timeline.txt`, `video_kiemtra.txt` | Mốc thời gian quay video và thời lượng MP4 (1:14) |
+| `video_kiemtra.txt` | Bytes, SHA-256; `mvhd` (110,585 s = 1:50) và `ffmpeg -i` (Duration 00:01:50.59, 720×1600, H.264) |
+| `video_timeline.txt` | Mốc nội dung theo thời lượng thật của video (đọc từ khung hình, làm tròn 0,1 s) |
+| `video_moc_quay.txt` | Mốc đồng hồ thực (máy chủ) lúc quay — không phải thời lượng video |
+| `video_proxy.log` | Trích log proxy của đúng lần quay video: `TRE 3500`, `TRE 1200`, các `CONNECT` tới jsonplaceholder, khoảng không có CONNECT khi đọc cache |
 
 ## B.3. Tệp nộp chính
 
@@ -783,4 +822,4 @@ node tools/do_thoi_luong_mp4.js docs/F8_231A290134_demo.mp4
 |---|---|---|
 | `apk/F8_231A290134_release.apk` | 49.905.908 bytes | SHA-256 `94B8BBD5…F8F` |
 | `docs/BaoCao_LabF8_231A290134.docx` / `.pdf` | — | Báo cáo này |
-| `docs/F8_231A290134_demo.mp4` | 1.852.752 bytes | 1 phút 14 giây, có cảnh máy bay |
+| `docs/F8_231A290134_demo.mp4` | 3.894.728 bytes | 1 phút 50 giây (110,585 s), có cảnh máy bay, SHA-256 `83AD727E…0461` |

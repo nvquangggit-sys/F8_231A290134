@@ -4,8 +4,9 @@
 
 - **Nguyễn Việt Quang** — MSSV 231A290134 — môn INT4211 (Lập trình thiết bị di động),
   Trường Đại học Văn Hiến.
-- Toàn bộ mã nguồn Dart, bố cục giao diện, nội dung báo cáo, kịch bản video và hai công cụ
-  Node trong `tools/` do tác giả viết cho bài thực hành Lab F8.
+- Toàn bộ mã nguồn Dart, bố cục giao diện, nội dung báo cáo, kịch bản quay video
+  (`tools/quay_video.ps1`) và ba công cụ Node trong `tools/` (`server_thu_nghiem.js`,
+  `proxy_noi.js`, `do_thoi_luong_mp4.js`) do tác giả viết cho bài thực hành Lab F8.
 
 ## Thư viện và công cụ
 
@@ -20,7 +21,7 @@
 | `sqflite_common_ffi` | 2.4.8 (dev) | Chạy SQLite thật trong `flutter test` trên máy tính |
 | `flutter_lints` | 6.0.0 (dev) | Bộ quy tắc phân tích tĩnh |
 | Android SDK / ADB | build-tools 36.0.0, platform-tools | Máy ảo Pixel 6 API 34, chụp ảnh, quay video, logcat |
-| Node.js | có sẵn trên máy | Hai công cụ kiểm thử trong `tools/` (không nằm trong APK) |
+| Node.js | có sẵn trên máy | Ba công cụ trong `tools/`: máy chủ thử nghiệm, proxy CONNECT, đo thời lượng MP4 (không nằm trong APK) |
 | Pandoc + Microsoft Word COM | Pandoc 3.14, Word 16.0 | Sinh báo cáo DOCX/PDF từ nguồn Markdown |
 
 ## Dữ liệu và hình ảnh
@@ -32,7 +33,7 @@
   Node `tools/server_thu_nghiem.js` cung cấp (chạy trên bản debug harness), đã ghi chú rõ trong
   README và báo cáo.
 - Video `docs/F8_231A290134_demo.mp4` quay liên tục bằng `adb shell screenrecord` trên APK
-  release, không cắt ghép; dài 1:14.
+  release, không cắt ghép; dài 1:50 (110,585 giây, 3.894.728 bytes).
 - Không sử dụng hình ảnh, âm thanh hay phông chữ bên ngoài. Giao diện chỉ dùng bộ icon Material
   đi kèm Flutter.
 
